@@ -5,9 +5,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - run: rustup update stable
-      - run: cargo build --release
+      - run: rustc --edition 2021 -C opt-level=3 Unistaller.rs
       - uses: actions/upload-artifact@v4
         with:
           name: Unistaller
-          path: target/release/Unistaller.exe
+          path: Unistaller.exe
